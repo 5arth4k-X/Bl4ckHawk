@@ -1,0 +1,86 @@
+version: "3.9"
+
+# Production deployment. Differences from the dev docker-compose.yml:
+#   - Frontend is built to static assets and served by nginx (no Vite dev server)
+#   - Backend runs without --reload and without a source bind mount
+#   - Nothing is exposed except the nginx port (80) — Postgres/Redis/API
+#     stay on the internal Docker network
+#
+# Usage:
+#   cp .env.example .env   # fill in real secrets/API keys, and set a real SECRET_KEY
+#   docker compose -f docker-compose.prod.yml up --build -d
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+
+  backend:
+    build: ./backend
+    restart: always
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - reports_data:/app/generated_reports
+      - mitre_cache:/app/data
+    # No --reload, no bind mount — entrypoint.sh runs migrations then
+    # starts uvicorn. Override CMD here if you'd rather run gunicorn
+    # with multiple uvicorn workers behind it for real production load.
+
+  celery_worker:
+    build: ./backend
+    restart: always
+    env_file: .env
+    command: celery -A app.celery_app worker --loglevel=info --concurrency=4
+    depends_on:
+      - backend
+      - redis
+    volumes:
+      - reports_data:/app/generated_reports
+      - mitre_cache:/app/data
+
+  celery_beat:
+    build: ./backend
+    restart: always
+    env_file: .env
+    command: celery -A app.celery_app beat --loglevel=info
+    depends_on:
+      - backend
+      - redis
+    volumes:
+      - mitre_cache:/app/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.prod
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  reports_data:
+  mitre_cache:

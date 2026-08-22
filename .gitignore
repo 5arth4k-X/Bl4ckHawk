@@ -1,0 +1,32 @@
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+*.sqlite3
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# ---- Generated at runtime ----
+backend/generated_reports/
+backend/data/
+*.pdf
+
+# ---- Docker / OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

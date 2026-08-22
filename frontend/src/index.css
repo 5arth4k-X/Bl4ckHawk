@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-void text-ink font-body;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(255, 176, 32, 0.05), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+/* ---- Signature element: radar sweep, used only on the threat-score gauge ---- */
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  animation: sweep 4s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep {
+    animation: none;
+  }
+}
+
+.mono-tag {
+  @apply font-body text-xs tracking-tight;
+}
+
+.panel {
+  @apply bg-panel shadow-panel rounded-md;
+}
+
+::selection {
+  background: rgba(255, 176, 32, 0.25);
+}
