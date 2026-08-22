@@ -485,6 +485,9 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 <div align="center">
+ 
 Made for the security community
+
 [![GitHub](https://img.shields.io/badge/GitHub-5arth4k--X-red?style=for-the-badge&logo=github)](https://github.com/5arth4k-X)
+
 </div>
