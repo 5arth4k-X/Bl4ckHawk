@@ -194,7 +194,7 @@ curl -fsSL https://get.docker.com | sh
 sudo usermod -aG docker $USER   # log out/in afterwards so this takes effect
 
 # 2. Clone the repo
-git clone https://github.com/<your-username>/Bl4ckHawk.git
+git clone https://github.com/5arth4k-X/Bl4ckHawk.git
 cd Bl4ckHawk
 
 # 3. Configure environment
@@ -221,7 +221,7 @@ docker compose ps
 #    https://www.docker.com/products/docker-desktop/
 
 # 2. Clone the repo (PowerShell, Git Bash, or WSL terminal)
-git clone https://github.com/<your-username>/Bl4ckHawk.git
+git clone https://github.com/5arth4k-X/Bl4ckHawk.git
 cd Bl4ckHawk
 
 # 3. Configure environment
@@ -282,7 +282,7 @@ sudo -u postgres psql -c "CREATE USER bl4ckhawk WITH PASSWORD 'change-me';"
 sudo -u postgres psql -c "CREATE DATABASE bl4ckhawk OWNER bl4ckhawk;"
 
 # 4. Clone the repo
-git clone https://github.com/<your-username>/Bl4ckHawk.git
+git clone https://github.com/5arth4k-X/Bl4ckHawk.git
 cd Bl4ckHawk
 cp .env.example .env
 nano .env   # set DATABASE_URL/REDIS_URL to localhost (see note below), add API keys
@@ -350,7 +350,7 @@ psql -U postgres -c "CREATE USER bl4ckhawk WITH PASSWORD 'change-me';"
 psql -U postgres -c "CREATE DATABASE bl4ckhawk OWNER bl4ckhawk;"
 
 # 4. Clone the repo
-git clone https://github.com/<your-username>/Bl4ckHawk.git
+git clone https://github.com/5arth4k-X/Bl4ckHawk.git
 cd Bl4ckHawk
 copy .env.example .env
 notepad .env
